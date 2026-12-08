@@ -10,6 +10,7 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/MoeForge/moego/ojson"
+	"github.com/router-for-me/CLIProxyAPI/v8/internal/misc"
 )
 
 // Store abstracts persistence of Auth state across restarts.
@@ -149,7 +150,7 @@ func IsMatchingLegacyExtensionlessAuthFile(legacyPath, expectedProvider string) 
 		return false
 	}
 	var obj map[string]any
-	if errUnmarshal := json.Unmarshal(raw, &obj); errUnmarshal != nil || obj == nil {
+	if errUnmarshal := misc.UnmarshalAuthFile(raw, &obj); errUnmarshal != nil || obj == nil {
 		return false
 	}
 	rawType, _ := obj["type"].(string)
@@ -278,7 +279,7 @@ func matchesExistingPluginAuthFile(fullPath, provider, recEmail, recAccountID, b
 		return false
 	}
 	var obj map[string]any
-	if errUnmarshal := json.Unmarshal(raw, &obj); errUnmarshal != nil || obj == nil {
+	if errUnmarshal := misc.UnmarshalAuthFile(raw, &obj); errUnmarshal != nil || obj == nil {
 		return false
 	}
 	fileType, _ := obj["type"].(string)

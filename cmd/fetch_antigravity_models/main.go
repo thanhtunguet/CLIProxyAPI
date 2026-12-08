@@ -15,6 +15,7 @@ import (
 
 	"github.com/MoeForge/moego/json"
 	"github.com/router-for-me/CLIProxyAPI/v8/internal/config"
+	"github.com/router-for-me/CLIProxyAPI/v8/internal/misc"
 	"github.com/router-for-me/CLIProxyAPI/v8/internal/util"
 	"github.com/router-for-me/CLIProxyAPI/v8/internal/watcher/synthesizer"
 	sdkauth "github.com/router-for-me/CLIProxyAPI/v8/sdk/auth"
@@ -153,7 +154,7 @@ func loadCredential(dir, id string) (*coreauth.Auth, error) {
 		return nil, fmt.Errorf("cannot read credential file within limit")
 	}
 	var metadata map[string]any
-	if errJSON := json.Unmarshal(data, &metadata); errJSON != nil {
+	if errJSON := misc.UnmarshalAuthFile(data, &metadata); errJSON != nil {
 		return nil, fmt.Errorf("invalid credential JSON")
 	}
 	provider, _ := metadata["type"].(string)

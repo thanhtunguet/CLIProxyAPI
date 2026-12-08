@@ -224,7 +224,7 @@ func matchesAntigravitySnapshot(existing map[string]any, snapshotJSON []byte) bo
 		return true
 	}
 	var expected any
-	if errUnmarshal := json.Unmarshal(snapshotJSON, &expected); errUnmarshal != nil {
+	if errUnmarshal := misc.UnmarshalAuthFile(snapshotJSON, &expected); errUnmarshal != nil {
 		return false
 	}
 	return deepEqualJSON(existing, expected)

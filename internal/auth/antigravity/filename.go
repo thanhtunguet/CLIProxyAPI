@@ -8,7 +8,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/MoeForge/moego/json"
+	"github.com/router-for-me/CLIProxyAPI/v8/internal/misc"
 )
 
 // NormalizeCredentialEmail accepts a bare email address safe to use as a legacy filename component.
@@ -119,7 +119,7 @@ func ReadLoginCredentialFile(path string) (map[string]any, error) {
 		return nil, fmt.Errorf("antigravity: existing credential file cannot be verified")
 	}
 	var existing map[string]any
-	if errDecode := json.Unmarshal(raw, &existing); errDecode != nil || existing == nil {
+	if errDecode := misc.UnmarshalAuthFile(raw, &existing); errDecode != nil || existing == nil {
 		return nil, fmt.Errorf("antigravity: existing credential file cannot be verified")
 	}
 	return existing, nil
